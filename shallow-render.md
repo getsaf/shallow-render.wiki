@@ -1,1 +1,1 @@
-[Shallow Class](Shallow Class)
+[Shallow Class](Shallow-Class)
