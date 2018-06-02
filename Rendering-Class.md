@@ -8,12 +8,12 @@ A `Rendering` ([*source*](lib/models/rendering.ts)) is returned from the `shallo
 | `TestBed`                                                            | Easy access to `TestBed`                           |                                                   |
 | `fixture`                                                            | The `TestBed` fixture from rendering the component |                                                   |
 | `bindings`                                                           | The bindings object used in your render (if any)   |                                                   |
-| [`find(CSS/Directive/Component)`](#find--querymatchdebugelement)     | Finds elements by CSS or Directive/Component       | [`QueryMatch<DebugElement>`](#querymatch-objects) |
-| [`findComponent(Component)`](#findcomponent--querymatchtcomponent)   | Finds and returns all matches for a Component      | [`QueryMatch<TComponent>`](#querymatch-objects)   |
-| [`findDirective(Directive)`](#finddirective--querymatchtdirective)   | Finds and returns all matches for a Directive      | [`QueryMatch<TDirective>`](#querymatch-objects)   |
-| [`get(Token/Provider)`](#get--provider-instance)                     | Type-safe version of `TestBed.get`                 | `TProvider`                                       |
+| [`find(CSS/Directive/Component)`](#find)     | Finds elements by CSS or Directive/Component       | [`QueryMatch<DebugElement>`](QueryMatch-Class) |
+| [`findComponent(Component)`](#findcomponent)   | Finds and returns all matches for a Component      | [`QueryMatch<TComponent>`](QueryMatch-Class)   |
+| [`findDirective(Directive)`](#finddirective)   | Finds and returns all matches for a Directive      | [`QueryMatch<TDirective>`](QueryMatch-Class)   |
+| [`get(Token/Provider)`](#get)                     | Type-safe version of `TestBed.get`                 | `TProvider`                                       |
 
-#### `find` => `QueryMatch<DebugElement>`
+#### `find`
 
 ```typescript
 find(CSSSelector | Directive | Component) => QueryMatch<DebugElement>
@@ -38,7 +38,7 @@ You may also pass in the Component class of the thing you are querying for:
 find(MyComponent); // Finds all instances of MyComponent
 ```
 
-#### `findComponent` => `QueryMatch<TComponent>`
+#### `findComponent`
 
 ```typescript
 findComponent(Component) => QueryMatch<TComponent>
@@ -53,7 +53,7 @@ const result = findComponent(MyComponent);
 expect(result.name).is('foo');
 ```
 
-#### `findDirective` => `QueryMatch<TDirective>`
+#### `findDirective`
 
 ```typescript
 findDirective(Directive) => QueryMatch<TDirective>
@@ -66,4 +66,33 @@ const {findDirective} = await shallow.render('<div myDirective="foo"/>');
 const result = findDirective(MyDirective);
 
 expect(result.myDirective).is('foo');
+```
+
+#### `get`
+
+```typescript
+get(ProvidedClass | InjectionToken) => QueryMatch<TProvider>
+```
+
+This is a type-safe version of `TestBed.get()`.
+
+```typescript
+const {get} = await shallow.render();
+const service = get(MyService); // Returns an instance of MyService (or the mock if it's mocked) from the injector
+
+expect(service.getFoo).toHaveBeenCalled();
+```
+
+You may also use `get` to pull service instances and add more mocks/spys on them *AFTER* rendering. (This is usually done *before* rendering by using `shallow.mock()` but sometimes you need to alter mocks after the initial rendering. I recommend a type-safe mocking library like [ts-mocks](https://www.npmjs.com/package/ts-mocks) to do your mocking.
+
+```typescript
+const {get, find} = await shallow
+  .mock(MyService, {getFoo: () => 'FIRST FOO'})
+  .render();
+const service = get(MyService);
+new Mock(service).extend({getFoo: () => 'SECOND FOO'}); // <-- Using ts-mocks here to re-mock a method
+find('button').triggerEventHandler('click', {});
+const responseLabel = find('label');
+
+expect(responseLabel.nativeElement.innerText).toBe('SECOND FOO');
 ```
