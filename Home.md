@@ -1,1 +1,1 @@
-Welcome to the shallow-render wiki!
+[test](shallow-render)
