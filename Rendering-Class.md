@@ -1,4 +1,3 @@
-### Rendering and Querying
 A `Rendering` ([*source*](lib/models/rendering.ts)) is returned from the `shallow.render()` method call.
 
 | Property                                                             | Description                                        | type or return type                               |
