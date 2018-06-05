@@ -12,6 +12,16 @@ A `Rendering` ([*source*](https://github.com/getsaf/shallow-render/blob/master/l
 | [`findDirective(Directive)`](#finddirective)   | Finds and returns all matches for a Directive      | [`QueryMatch<TDirective>`](QueryMatch-Class)   |
 | [`get(Token/Provider)`](#get)                     | Type-safe version of `TestBed.get`                 | `TProvider`                                       |
 
+### destructuring properties off of a rendering
+
+Note that ALL of these methods and properties can be destructured from the rendering which allows for some syntactic flexibility when rendering.
+
+For example:
+```typescript
+const rendering = await shallow.render();
+const label = rendering.find('label');
+```
+
 #### `find`
 
 ```typescript
