@@ -1,8 +1,11 @@
 First, install `shallow-render`:
-`npm install -D shallow-render`
 
-That's it, you should be ready to write a test!
+```npm install -D shallow-render```
 
+That's it, you're be ready to write a test!
+
+-------------
+### Your first test
 Start by identifying the component you want to test, and the Angular module that component lives in.
 
 For this example, let's say we have `FooComponent` it lives in the `FooModule` like so:
@@ -46,13 +49,13 @@ describe('FooComponent', () => {
     const {find} = await shallow.render(`<foo></foo>`);
 
     expect(find('h1').nativeElement.textContent).toBe('FOO!!');
-  })
+  });
 
   it('displays provided label', async () => {
     const {find} = await shallow.render(`<foo label="My Label"></foo>`);
 
     expect(find('h1').nativeElement.textContent).toBe('My Label');
-  })
+  });
 });
 ```
 
@@ -71,4 +74,32 @@ Next, our `beforeEach` fires before each test and sets up a fresh shallow render
 ```
 Notice, we pass two items into the `Shallow` constructor, first, the component we wish to test, in this case the `FooComponent`. Next, we pass in the module that our test component lives in (the `NgModule` we `declare` our component to be a part of). We pass in the module because our Angular module should provide all the dependencies our component needs to render itself including providers, pipes, directives and other components that our component may need. `Shallow` will mock any child providers and components so they stay out of our way while testing the `FooComponent`.
 
-TODO: Continue writing this page
+Now let's look at one of the tests, take note of a few things:
+```typescript
+  it('displays provided label', async () => {
+    const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+
+    expect(find('h1').nativeElement.textContent).toBe('My Label');
+  });
+```
+We use [`async`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function) functions.
+```typescript
+  async () => {
+````
+When we render with `Shallow`, part of the process involves compiling templates with `TestBed`. This is an asynchronous process, so we use the `async` keyword to allow us to use the easier-to-read syntax when dealing with promises.
+
+Then we render our component:
+```typescript
+  const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+```
+When we render with `Shallow`, we use the **exact same template HTML style** that we would use when we write Angular HTML. You can even [bind variables and events](https://github.com/getsaf/shallow-render/blob/master/lib/examples/component-with-bindings.spec.ts) if you want. Notice we're setting the `label` input to `My Label` in the test.
+
+If the `const {find}` looks weird, it's another bit of ES6 syntactic sugar called [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment). It's not necessary to destructure, but I like it so you can do it with `Shallow`.
+
+Once we're done rendering, we make our assertion:
+```typescript
+  expect(find('h1').nativeElement.textContent).toBe('My Label');
+```
+This is a pretty standard expectation, just make sure that our `FooComponent` accepted and rendered our label value properly.
+
+That's it! There are lots of [examples](https://github.com/getsaf/shallow-render/blob/master/lib/examples) for all kinds of scenarios.
