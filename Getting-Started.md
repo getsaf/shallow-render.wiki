@@ -66,3 +66,5 @@ This creates a [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 Next, our `beforeEach` fires before each test and sets up our renderer:
 ```typescript
 ```
+
+TODO: Continue writing this page
