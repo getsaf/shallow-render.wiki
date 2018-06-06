@@ -63,8 +63,12 @@ Let's break this down starting with the `shallow` variable:
 
 This creates a [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures) that allows all of our specs access the shallow renderer.
 
-Next, our `beforeEach` fires before each test and sets up our renderer:
+Next, our `beforeEach` fires before each test and sets up a fresh shallow renderer for every test. This means every script gets a clean renderer with fresh mocks.
 ```typescript
+  beforeEach(() => {
+     shallow = new Shallow(FooComponent, FooModule);
+  });
 ```
+Notice, we pass two items into the `Shallow` constructor, first, the component we wish to test, in this case the `FooComponent`. Next, we pass in the module that our test component lives in (the `NgModule` we `declare` our component to be a part of). We pass in the module because our Angular module should provide all the dependencies our component needs to render itself including providers, pipes, directives and other components that our component may need. `Shallow` will mock any child providers and components so they stay out of our way while testing the `FooComponent`.
 
 TODO: Continue writing this page
