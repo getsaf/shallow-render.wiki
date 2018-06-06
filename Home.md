@@ -1,5 +1,3 @@
-# WIKI is in-progress
------------------------------------
 # shallow-render
 
 [![Build Status](https://travis-ci.org/getsaf/shallow-render.svg?branch=master)](https://travis-ci.org/getsaf/shallow-render)
@@ -7,8 +5,9 @@
 Angular 5 & 6 testing made easy with shallow rendering and easy mocking.
 
 ---
-
-[Try it in StackBlitz!](https://stackblitz.com/edit/shallow-render)
+## The Docs
+* [API Docs](https://github.com/getsaf/shallow-render/wiki)
+* [StackBlitz Playground](https://stackblitz.com/edit/shallow-render)
 
 ## The problem
 Testing in Angular is **HARD**. TestBed is powerful but it's use in component specs ends with lots of duplication.
@@ -50,16 +49,17 @@ describe('MyComponent', () => {
 
     expect(a.nativeElement.innerText).toBe('my text');
   });
-
+  
   it('sends "foo" to bound click events', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     spyOn(fixture.componentInstance, 'handleClick');
     fixture.detectChanges();
     const myComponentElement = fixture.debugElement.query(By.directive(MyComponent));
     myComponentElement.click();
-
+    
     expect(fixture.componentInstance.handleClick).toHaveBeenCalledWith('foo');
-  });});
+  });
+});
 
 @Component({
   template: `
@@ -90,14 +90,13 @@ describe('MyComponent', () => {
   let shallow: Shallow<MyComponent>;
   
   beforeEach(() => {
-    shallow = new Shallow(MyComponent, MyModule); // One line setup, woo!!!
+    shallow = new Shallow(MyComponent, MyModule);
   });
 
   it('renders a link with the provided label text', async () => {
     const {find} = await shallow.render(`<my-component linkText="my text"></my-component>`);
-    const link = find('a');
 
-    expect(link.nativeElement.innerText).toBe('my text');
+    expect(find('a').nativeElement.innerText).toBe('my text');
   });
 
   it('sends "foo" to bound click events', async () => {
