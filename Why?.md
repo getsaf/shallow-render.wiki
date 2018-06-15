@@ -1,4 +1,6 @@
-Why you ask? In a nutshell, I wanted to make component isolation easy for Angular component tests. I thought it was too difficult with the out-of-the-box solution. Even the Angular docs don't solve for type-safety and component isolation without adding duplication.
+# Why not just use TestBed?
+
+In a nutshell, I wanted to make component isolation easy for Angular component tests. I thought it was too difficult with the out-of-the-box solution. Even the Angular docs don't solve for type-safety and component isolation without adding duplication.
 
 I want a few things from my unit tests that fall into two categories:
 
@@ -113,6 +115,9 @@ The problem here is that we're only intending to render the `DashboardComponent`
 
 I *could* keep going with my TestBed setup here and mock those services out:
 ```typescript
+describe('DashboardComponent', () => {
+  let fixture: ComponentFixture<DashboardComponent>;
+  beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DashboardModule],
       provide: [
@@ -121,6 +126,12 @@ I *could* keep going with my TestBed setup here and mock those services out:
         // No type-safety here either.
         {provide: LastLoginService, useValue: {getLastLoginFor: () => Promise.resolve(new Date())}
     }).compileComponents();
+
+    fixture = TestBed.createComponent(DashboardComponent);
+    fixture.detectChanges();
+  });
+  /* tests...*/
+});
 ```
 
 Now, my `DashboardComponent` spec has all these mock services in its spec just to satisfy the child component's dependencies. This tightly couples the `DashboardComponent`'s spec to the private implementation of its dependencies. Bad, right? Our spec doesn't even appear to use these services and if I look in the `DashboardComponent` it's difficult to understand why they were even added to this spec in the first place.
@@ -163,9 +174,9 @@ describe('DashboardComponent', () => {
 ```
 Not bad, but if you have hundreds of components, you have hundreds of mock components that you gotta keep in sync. The compiler won't help you much here either, you can very easily mess up a mock component and make a test pass when it shouldn't.
 
-### You could use NO_ERRORS_SCHEMA or CUSTOM_ELEMENTS_SCHEMA
+### What about `NO_ERRORS_SCHEMA` or `CUSTOM_ELEMENTS_SCHEMA`?
 
-See the [`NO_ERRORS_SCHEMA` docs](https://angular.io/api/core/NO_ERRORS_SCHEMA) or the [`CUSTOM_ELEMENTS_SCHEMA` docs] and you'll see that adding these to your tests explicitly *allows* errors. I'm not sure why Angular created this hack. It'll definitely make your tests pass but they pass because errors are not reported, not cool.
+See the [`NO_ERRORS_SCHEMA` docs](https://angular.io/api/core/NO_ERRORS_SCHEMA) or the [`CUSTOM_ELEMENTS_SCHEMA` docs](https://angular.io/api/core/CUSTOM_ELEMENTS_SCHEMA) and you'll see that adding these to your tests explicitly *allows errors*. I'm not sure why Angular created this hack. It'll definitely make your tests pass but they pass because errors are not reported, not cool.
 
 ```typescript
 describe('DashboardComponent', () => {
