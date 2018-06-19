@@ -1,4 +1,42 @@
-A `Rendering` ([*source*](https://github.com/getsaf/shallow-render/blob/master/lib/models/rendering.ts)) is returned from the `shallow.render()` method call.
+Rendering in Shallow is pretty straight-forward.
+
+
+#### With an HTML template
+The most basic way is with an HTML template:
+```typescript
+const rendering = await shallow.render('<my-component label="foo" [my-flag]="true"></my-component>');
+```
+
+#### HTML template and bindings
+You may pass in bindings like so:
+```typescript
+const rendering = await shallow.render(
+  '<my-component [myLabel]="label" [myFlag]="flag" (myOutput)="output"></my-component>',
+  {bind: {label: 'Foo', flag: true, output: () => console.log('output fired')}}
+);
+```
+
+#### No template or bindings
+If you're not interested in using HTML templates, you may skip the template altogether:
+```typescript
+const rendering = await shallow.render();
+```
+
+This will render your component with no properties set. You may set your own and call `rendering.fixture.detectChanges()` as you would in any other TestBed test.
+
+#### Only Bindings (simplest)
+Finally, you may skip the template and bind *directly* to your component (the least wordy method):
+If you're not interested in using HTML templates, you may skip the template altogether:
+```typescript
+const rendering = await shallow.render({myLabel: 'Foo', myFlag: true});
+```
+
+Two rules must follow here:
+* The properties you send in *must* be marked with the `@Input` decorator.
+* You don't need to pass in outputs, they are automatically mocked!
+
+--------------------------
+No matter which way you choose render, the result is a `Rendering` class instance ([*source*](https://github.com/getsaf/shallow-render/blob/master/lib/models/rendering.ts)).
 
 | Property                                                             | Description                                        | type or return type                               |
 |----------------------------------------------------------------------|----------------------------------------------------|---------------------------------------------------|
