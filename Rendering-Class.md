@@ -36,7 +36,7 @@ Two rules must follow here:
 * You don't need to pass in outputs, they are automatically mocked!
 
 ### Component Lifecycle (change detection)
-On every render, your component will go through the normal component lifecycle (eg: 'ngOnInit', 'ngOnChange', etc) via a call to `fixture.detectChanges()`. You may disable automatic change-detection on render via a render option.
+On every render, your component will go through the normal component lifecycle (eg: `ngOnInit`, `ngOnChange`, etc.) via a call to `fixture.detectChanges()`. You may disable automatic change-detection on render via a render option.
 
 ```typescript
 const {fixture} = shallow.render({detectChanges: false}); // Skip automatic change-detection
