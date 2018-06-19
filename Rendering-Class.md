@@ -35,6 +35,15 @@ Two rules must follow here:
 * The properties you send in *must* be marked with the `@Input` decorator.
 * You don't need to pass in outputs, they are automatically mocked!
 
+### Component Lifecycle (change detection)
+On every render, your component will go through the normal component lifecycle (eg: 'ngOnInit', 'ngOnChange', etc) via a call to `fixture.detectChanges()`. You may disable automatic change-detection on render via a render option.
+
+```typescript
+const {fixture} = shallow.render({detectChanges: false}); // Skip automatic change-detection
+// Do some setup...
+fixture.detectChanges(); // Call it manually
+```
+
 --------------------------
 No matter which way you choose render, the result is a `Rendering` class instance ([*source*](https://github.com/getsaf/shallow-render/blob/master/lib/models/rendering.ts)).
 
