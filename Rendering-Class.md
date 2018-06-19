@@ -38,6 +38,7 @@ Two rules must follow here:
 --------------------------
 No matter which way you choose render, the result is a `Rendering` class instance ([*source*](https://github.com/getsaf/shallow-render/blob/master/lib/models/rendering.ts)).
 
+### Rendering Class
 | Property                                                             | Description                                        | type or return type                               |
 |----------------------------------------------------------------------|----------------------------------------------------|---------------------------------------------------|
 | `instance`                                                           | Instance of the rendered `TestComponent`           |                                                   |
