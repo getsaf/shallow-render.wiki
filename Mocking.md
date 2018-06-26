@@ -144,3 +144,42 @@ This can also be done globally, you can use `alwaysReplaceModule` in your global
 Shallow.alwaysReplaceModule(HttpClientModule, HttpClientTestingModule);
 
 ```
+
+## Static Function Mocks
+
+```typescript
+class MyClass {
+  static reverse(thing: string) {
+    return thing.split('').reverse();
+  }
+}
+```
+
+can be mocked with:
+```typescript
+shallow.mockStatic(MyClass, {reverse: () => 'mock reverse'});
+```
+
+Regular objects can be mocked in this manner too:
+```typescript
+const FOO = {
+  bar: () => 'bar'
+};
+```
+Can be mocked with:
+```typescript
+shallow.mockStatic(FOO, {bar: () => 'mocked bar'});
+```
+
+Due to Jasmine spy limitations, **only methods are supported**. If you try to mock a non-method property, an error is thrown. When we begin supporting other test frameworks this limitation may go away (or only exist when using Jasmine).
+
+```typescript
+class MyClass {
+  static foo = 'FOO'
+}
+```
+
+If you try to mock non-method property `MyClass.foo` will throw an error:
+```typescript
+shallow.mockStatic(MyClass, {foo: 'MOCK FOO'}); // throws: InvalidStaticPropertyMockError
+```
