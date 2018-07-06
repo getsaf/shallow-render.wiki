@@ -1,3 +1,100 @@
+# 6.1.0 - 2018-07-06
+
+### Wait for `fixture.whenStable()` on render by default
+
+#### POTENTIAL TEST BREAKAGE NOTICE
+> It's possible that this breaks a certain category of tests. If this happens for you, the simple fix is to disable `whenStable` on the render for those tests. eg: `shallow.render('<foo></foo>', {whenStable: false});`.
+
+It is common for components to implement `OnInit` and perform some sort of asynchronous initialization when the component is loaded. When using `TestBed` to test your component, you would generally use some sort of `fakeAsync`/`tick` combo (ugh..), or use `fixture.whenStable()` to wait for the async queue to be expunged.
+
+When testing with Shallow, you generally have all your async service calls mocked out before you render your component so we could/should handle this async queue expunging automatically.
+
+Here's a simple example of an async init:
+
+```typescript
+@Component({
+  selector: 'my-component',
+  template: '<div *ngIf="!loading">{{data.name}}</div>'
+})
+class MyComponent extends OnInit {
+  data: MyServiceResponse;
+  get loading() { return this.data === undefined; }
+
+  constructor(private _myService: MyService) {}
+
+  async ngOnInit() {
+    this.data = await this._myService.loadStuff();
+  }
+}
+```
+Our test setup:
+```typescript
+beforeEach(() => {
+  shallow = new Shallow(MyComponent, MyModule)
+    .mock(MyService, {loadStuff: () => Promise.resolve({name: 'FOO'})});
+});
+```
+
+Before this change, you'd have to handle it manually like so:
+```typescript
+it('displays the name', async () => {
+  const {find, fixture} = await shallow.render();
+  await fixture.whenStable(); // boilerplate..
+  fixture.detectChanges();  // more boilerplate..
+
+  expect(find('div').nativeElement.textContent).toBe('FOO');
+});
+```
+
+Or alternatively there's `fakeAsync` (I'm not a fan of this if you can't tell already):
+
+```typescript
+it('displays the name', fakeAsync(async () => {
+  const {find, fixture} = await shallow.render();
+  tick(); // so weird!
+  fixture.detectChanges();
+
+  expect(find('div').nativeElement.textContent).toBe('FOO');
+}));
+```
+We can do better:
+
+After this change, it's a little easier:
+```typescript
+it('displays the name', async () => {
+  const {find} = await shallow.render();
+
+  expect(find('div').nativeElement.textContent).toBe('FOO');
+});
+```
+
+Because we now automatically wait for `fixture.whenStable()` we can eliminate the extra steps. Small win!
+
+> What if I want to test the component state while the async requests are pending?
+
+You can disable the `whenStable` check with a parameter to the `shallow.render()` options:
+```typescript
+it('does not display anything while loading', async () => {
+  const {find} = await shallow.render({whenStable: false});
+  
+  expect(find('div')).toHaveFound(0);
+});
+```
+
+### Fix `replaceModule` bug that caused replacement module providers to be mocked
+There was an issue that caused Shallow to mock providers on `ModuleWithProviders` replacement modules. This was identified in #43 (thanks @kevinbeal).
+
+For example, using:
+```typescript
+shallow.replaceModule(
+  FooModule,
+  { ngModule: FooTestModule, providers: [TestFooService] }
+);
+```
+Would result in the providers array being mocked but this is never necessary when we replace modules. As a work-around, you could use `.dontMock` on the providers but it's a weird looking and obvious hack around this bug.
+
+After this fix, nothing in a replacement module is ever mocked.
+
 # 6.0.6 - 2018-06-26
 
 ### Static Function Mocks!!
