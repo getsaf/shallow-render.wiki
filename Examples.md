@@ -8,6 +8,7 @@ Many of these examples live in the [StackBlitz project](https://stackblitz.com/e
 * [Component with a service](https://github.com/getsaf/shallow-render/tree/master/lib/examples/component-with-service.spec.ts)
 * [Component with custom provider](https://github.com/getsaf/shallow-render/tree/master/lib/examples/component-with-custom-provider.spec.ts)
 * [Testing directives](https://github.com/getsaf/shallow-render/tree/master/lib/examples/directive-only-test.spec.ts)
+* [Testing Structural Directives](https://github.com/getsaf/shallow-render/tree/master/lib/examples/structural-directive.spec.ts)
 * [Using custom Pipe mocks](https://github.com/getsaf/shallow-render/tree/master/lib/examples/mocking-pipes.spec.ts)
 * [Using Injection Tokens](https://github.com/getsaf/shallow-render/tree/master/lib/examples/mocking-injection-tokens.spec.ts)
 * [Multiple components](https://github.com/getsaf/shallow-render/tree/master/lib/examples/multiple-components.spec.ts)
