@@ -1,3 +1,30 @@
+# 6.1.1 - 2018-07-15
+### Support testing structural directives
+Fixes #47 
+
+The general idea here is that when testing structural directives, you may simply test for the existence (or not) of the `Rendering#element` property. 
+
+Positive test case (just what you'd expect):
+```typescript
+  it('shows content when value is "foo"', async () => {
+    const {element} = await shallow.render(`<div *showIfFoo="'foo'">Show Me</div>`);
+
+    expect(element.nativeElement.textContent).toBe('Show Me');
+    /* -- or simply -- */
+    expect(element).toBeDefined();
+  });
+
+```
+
+Negative test case:
+```typescript
+  it('does not show content when value is not "foo"', async () => {
+    const {element} = await shallow.render(`<div *showIfFoo="'bar'">Show Me</div>`);
+
+    expect(element).not.toBeDefined();
+  });
+```
+
 # 6.1.0 - 2018-07-06
 
 ### Wait for `fixture.whenStable()` on render by default
