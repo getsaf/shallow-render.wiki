@@ -14,7 +14,7 @@ foo.component.ts
 ```typescript
 @Component({
   selector: 'foo',
-  template: '<h1>{labelText}</h1>'
+  template: '<h1>{{labelText}}</h1>'
 })
 export class FooComponent {
   @Input() label = 'FOO!!';
