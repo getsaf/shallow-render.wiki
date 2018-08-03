@@ -11,8 +11,8 @@ Accepts a CSS selector, Component class or Directive class and returns all the r
 @Component({
   selector: 'my-component',
   template: `
-    <h1 *ngIf="big" class="large">{{text}}</h1>
-    <label *ngIf="!big">{{text}</label>
+    <h1 *ngIf="big" class="large">{{label}}</h1>
+    <label *ngIf="!big">{{label}}</label>
   `
 })
 class MyComponent {
