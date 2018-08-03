@@ -1,5 +1,7 @@
+## `Shallow` class
 ### Static Properties
-Use these to set global options for Shallow. Usually done in your top-level test setup (the same place where TestBed is initialized).
+
+Shallow has some global configuration options. These can be applied in your top-level test setup (the same place where TestBed is initialized).
 
 | Property                                       | Description                             |
 | ---------------------------------------------- | --------------------------------------- |
