@@ -1,3 +1,4 @@
+## Getting Started
 First, install `shallow-render`:
 
 ```npm install -D shallow-render```
