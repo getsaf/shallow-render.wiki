@@ -6,7 +6,7 @@ This lets us use the same object semantically in our tests.
 
 ### Single Result
 If you expect a single item in your response just use it like a single item:
-```html
+```xml
 <foo class="bold">Bold Foo!</foo>
 ```
 
@@ -17,7 +17,7 @@ expect(match.nativeElement.innerText).toBe('Bold Foo!');
 
 ### Multiple Results
 If you expect multiple items, use `Array` methods on the matches:
-```html
+```xml
 <foo>One</foo>
 <foo>Two</foo>
 <foo>Three</foo>
