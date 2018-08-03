@@ -1,20 +1,20 @@
-[Home (Getting Started)](Home)
+**[Home (Getting Started)](Home)**
 
-[Mocking](Mocking)
+**[Mocking](Mocking)**
 
-[Querying](Querying)
+**[Querying](Querying)**
 
-[QueryMatch Class](QueryMatch-Class)
+**[QueryMatch Class](QueryMatch-Class)**
 
-[Configuration](Configuration)
+**[Configuration](Configuration)**
 
-[Examples](Examples)
+**[Examples](Examples)**
 
-[Jasmine Matchers](Jasmine-Matchers)
+**[Jasmine Matchers](Jasmine-Matchers)**
 
-[Rendering Class](Rendering-Class)
+**[Rendering Class](Rendering-Class)**
 
-[Why?](Why%3F)
+**[Why?](Why%3F)**
 
 -----
-[Releases](Releases)
+**[Releases](Releases)**
