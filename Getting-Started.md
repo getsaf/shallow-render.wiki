@@ -30,7 +30,7 @@ foo.module.ts
 export class FooModule {}
 ```
 
-We want to write tests to cover the functionality of the `FooComponent` to make sure it uses the `FooService` correctly and renders the right thing.
+We want to write tests to cover the functionality of the `FooComponent` to make sure it renders the right thing.
 
 foo.component.spec.ts
 ```typescript
@@ -103,3 +103,19 @@ Once we're done rendering, we make our assertion:
 This is a pretty standard expectation, just make sure that our `FooComponent` accepted and rendered our label value properly.
 
 That's it! There are lots of [examples](https://github.com/getsaf/shallow-render/blob/master/lib/examples) for all kinds of scenarios.
+
+## Pro Tips
+You aren't *required* to use template HTML to render your components if you don't want to!
+
+For example, the sample above:
+
+```typescript
+    const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+```
+
+could be simplified as:
+```typescript
+    const {find} = await shallow.render({bind: {label: 'My Label'}});
+```
+
+In this case, `Shallow` will force the `bind` properties to match the names and types of the inputs for your component. If you want to use HTML templates, that's cool too. This is just an type-safe alternative.
