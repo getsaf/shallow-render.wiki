@@ -70,7 +70,28 @@ it('can override previously defined mocks', async () => {
 });
 ```
 
-#####  Skip mocking with `dontMock`
+##### Mocking component instance properties
+
+When a component is written using the template-hash pattern, we sometimes need to mock methods on these components when we use them. For example:
+
+in `MyComponent` we may render something like this:
+```xml
+<list-container #container>
+  <list-item (click)="container.collapse()">Collapse the parent!</list-item>
+</list-container>
+```
+
+Shallow will provide us a mock of `list-container` and `list-item`, but if we want to write a test that ensures we hooked up the `click` handler correctly, we'll have to call the `collapse` method on the `list-container` component so we'll need to mock that method out. Shallow will apply mock properties to component instances in the same manner as we mock services or other injectables.
+
+```typescript
+const {find} = await shallow
+  .mock(ListContainerComponent, {collapse: () => undefnied})
+  .render();
+find('list-item').triggerEventHandler('click', {});
+expect(findComponent(ListContainerComponent).collapse).toHaveBeenCalled();
+```
+
+##### Skip mocking with `dontMock`
 Have a service/injection token/component/directive/pipe, etc. that you don't want to be mocked? Use `dontMock` to bypass automatic mocking.
 
 ```typescript
