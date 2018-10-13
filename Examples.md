@@ -17,4 +17,5 @@ Many of these examples live in the [StackBlitz project](https://stackblitz.com/e
 * [Using dontMock to bypass mocking in a spec](https://github.com/getsaf/shallow-render/tree/master/lib/examples/using-dont-mock.spec.ts)
 * [Using alwaysMock to globally mock things](https://github.com/getsaf/shallow-render/tree/master/lib/examples/using-always-mock.spec.ts)
 * [Using alwaysProvide to globally provide things](https://github.com/getsaf/shallow-render/tree/master/lib/examples/using-always-provide.spec.ts)
+* [Using alwaysImport to globally import modules](https://github.com/getsaf/shallow-render/tree/master/lib/examples/using-always-import.spec.ts)
 * [Using neverMock to bypass mocking globally](https://github.com/getsaf/shallow-render/tree/master/lib/examples/using-never-mock.spec.ts)
