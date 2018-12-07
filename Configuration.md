@@ -1,3 +1,16 @@
+### Global Configuration
+In your karma test init, you may setup mocks, providers, etc. globally. These settings will automatically apply to *all* shallow-render tests. Any mocks you provide directly in your spec will override the global mocks so you still have total control over your mocks.
+
+```typescript
+Shallow
+  .alwaysMock(WeatherService, {willItRain: async () => true})
+  .alwaysReplaceModule(RouterModule, RouterTestingModule.withRoutes(MY_APP_ROUTES));
+```
+
+### Per-spec Configuration
+Most of the time, you will configure shallow specs via your `beforeEach` block. These settings will only apply to the tests in your `describe` block. Any mocks you provide directly in your spec will override the mocks from your `beforeEach` setup so you still have total control.
+
+
 ## `Shallow` class
 ### Static Properties
 
