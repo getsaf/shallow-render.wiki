@@ -1,4 +1,4 @@
-Check out the [examples](lib/examples) folder for more specific use cases.
+Check out the [examples](https://github.com/getsaf/shallow-render/tree/master/lib/examples) folder for more specific use cases.
 
 Many of these examples live in the [StackBlitz project](https://stackblitz.com/edit/shallow-render?file=examples%2Findex.ts), so you can try it in real-time.
 
