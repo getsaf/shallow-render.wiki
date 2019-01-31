@@ -119,4 +119,4 @@ could be simplified as:
     const {find} = await shallow.render({bind: {label: 'My Label'}});
 ```
 
-In this case, `Shallow` will force the `bind` properties to match the names and types of the inputs for your component. If you want to use HTML templates, that's cool too. This is just an type-safe alternative.
+In this case, `Shallow` will force the `bind` properties to match the names and types of the inputs for your component. If you want to use HTML templates, that's cool too. This is just a type-safe alternative.
