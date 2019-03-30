@@ -160,4 +160,5 @@ describe('CarComponent', () => {
 
     expect(find('h1').nativeElement.textContent).toContain('2000');
   });
+});
 ```
