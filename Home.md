@@ -106,6 +106,8 @@ This is a pretty standard expectation, just make sure that our `FooComponent` ac
 That's it! There are lots of [examples](https://github.com/getsaf/shallow-render/blob/master/lib/examples) for all kinds of scenarios.
 
 ## Pro Tips
+
+### Optional Templates
 You aren't *required* to use template HTML to render your components if you don't want to!
 
 For example, the sample above:
@@ -120,3 +122,42 @@ could be simplified as:
 ```
 
 In this case, `Shallow` will force the `bind` properties to match the names and types of the inputs for your component. If you want to use HTML templates, that's cool too. This is just a type-safe alternative.
+
+### RecursivePartial mocks
+Shallow allows you to provide partials of many arguments. For example:
+
+```typescript
+type Car = {
+  year: number;
+  vin: string;
+  engine: {
+    cylinders: number;
+    displacement: number;
+  };
+};
+```
+
+When testing a component that accepts a `Car` type, you're not required to send in **all** the properties of a car all-the-way down. You can supply only what your component needs for your test.
+
+```typescript
+class CarComponent {
+  @Input() car: Car;
+}
+// can be rendered with just the stuff you want to provide in your test
+shallow.render({bind: {car: {year: 2000, engine: {cylinders: 6}}}});
+```
+
+This type is exported so you may also use it in other ways in your test:
+```typescript
+describe('CarComponent', () => {
+  let testCar: RecursivePartial<Car>;
+  beforeEach(() => {
+    testCar = {year: 2000, engine: {cylinders: 6}};
+  });
+
+  it('displays the year', async () => {
+    const {find} = await shallow.render({bind: {car: testCar}});
+
+    expect(find('h1').nativeElement.textContent).toContain('2000');
+  });
+```
