@@ -16,6 +16,6 @@
 
 **[Why?](Why%3F)**
 
-**[FAQ](FAQ)
+**[FAQ](FAQ)**
 -----
 **[Releases](https://github.com/getsaf/shallow-render/releases)**
