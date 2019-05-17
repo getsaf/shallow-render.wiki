@@ -5,10 +5,13 @@ The most complete list of issues/resolutions for popular frameworks will be in t
 ## Routing
 > See [this example test for the full usage](https://github.com/getsaf/shallow-render/blob/master/lib/examples/component-with-routing.spec.ts)
 
-Angular supplies the [`RouterTestingModule`](https://angular.io/api/router/testing/RouterTestingModule) as a drop-in replacement for the actual `RouterModule`. To use this in your tests, you can simply import it in your global test setup:
+Angular supplies the [`RouterTestingModule`](https://angular.io/api/router/testing/RouterTestingModule) as a drop-in replacement for the actual `RouterModule`. To use this in your tests, you can simply "replace" the `RouterModule` with the `RouterTestingModule` in your global test setup:
 
 ```typescript
-Shallow.alwaysImport(RouterTestingModule.withRoutes({ path: '**', component: class DummyComponent { } }));
+Shallow.alwaysReplaceModule(
+  RouterModule,
+  RouterTestingModule.withRoutes({ path: '**', component: class DummyComponent { } })
+);
 ```
 
 ## Hammer JS
