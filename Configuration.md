@@ -4,7 +4,7 @@ In your karma test init, you may setup mocks, providers, etc. globally. These se
 ```typescript
 Shallow
   .alwaysMock(WeatherService, {willItRain: async () => true})
-  .alwaysReplaceModule(RouterModule, RouterTestingModule.withRoutes(MY_APP_ROUTES));
+  .alwaysReplaceModule(HttpClientModule, HttpClientTestingModule);
 ```
 
 ### Per-spec Configuration
