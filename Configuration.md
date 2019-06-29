@@ -1,3 +1,4 @@
+
 ### Global Configuration
 In your karma test init, you may setup mocks, providers, etc. globally. These settings will automatically apply to *all* shallow-render tests. Any mocks you provide directly in your spec will override the global mocks so you still have total control over your mocks.
 
@@ -36,3 +37,4 @@ Setup mocks and other options for your test. Usually used in your `beforeEach` o
 | provide(provider)                          | Provides an additional provider to your test module                      | self (chainable)                                   |
 | replaceModule(ngModule, replacementModule) | Replaces an imported module with a replacement                           | self (chainable)                                   |
 | import(ngModule)                           | Imports an additional module into your test module                           | self (chainable)                                   |
+| declare(component)               | Adds components to the test module's declarations and entryComponents | self (chainable) |
