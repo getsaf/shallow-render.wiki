@@ -81,3 +81,27 @@ describe('option 2', () => {
 ```
 
 This means that if we want to test an EntryComponent that is provided by an external service, we will be required to mock the service that provides the component **and** we will have to declare a suitable dummy component to render.
+
+## Bindings on EntryComponents
+
+EntryComponents are not rendered with an HTML Template string like a normal component. Therefore, you cannot have `@Input` properties on an EntryComponent and bind to them with shallow-render. If you need to manipulate properties on an EntryComponent in your test, you may access the `instance` directly or better-yet, refactor your component to have the values you need passed in with injection to avoid direct interaction with the `instance`.
+
+```typescript
+it('does something funky if funk is set to true', async () => {
+  const {instance, fixture, find} = await shallow.render();
+  instance.funk = true;
+  fixture.detectChanges();
+
+  expect(find('.funkiness')).toHaveFound(1);
+});
+```
+
+```typescript
+it('does something funky if the FunkService is funky', async () => {
+  const {instance, fixture, find} = await shallow
+    .mock(FunkService, {isFunky: true})
+    .render();
+
+  expect(find('.funkiness')).toHaveFound(1);
+});
+```
