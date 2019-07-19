@@ -1,4 +1,4 @@
-To help with test readability, `Shallow` comes pre-packaged with some custom Jasmine matchers.
+To help with test readability, `Shallow` comes pre-packaged with some custom matchers for Jasmine and Jest.
 
 `toHaveFound(count: number)` - Expect a query to have found an exact number of items.
 
