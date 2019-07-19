@@ -10,7 +10,7 @@
 
 **[Examples](Examples)**
 
-**[Jasmine Matchers](Jasmine-Matchers)**
+**[Custom Matchers](Custom-Matchers)**
 
 **[Rendering Class](Rendering-Class)**
 
