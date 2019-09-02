@@ -9,9 +9,9 @@ That's it, you're be ready to write a test!
 ### Your first test
 Start by identifying the component you want to test, and the Angular module that component lives in.
 
-For this example, let's say we have `FooComponent` it lives in the `FooModule` like so:
+For this example, we have `FooComponent` which lives in the `FooModule` like so:
 
-foo.component.ts
+> foo.component.ts
 ```typescript
 @Component({
   selector: 'foo',
@@ -22,7 +22,7 @@ export class FooComponent {
 }
 ```
 
-foo.module.ts
+> foo.module.ts
 ```typescript
 @NgModule({
   declarations: [FooComponent],
@@ -33,7 +33,7 @@ export class FooModule {}
 
 We want to write tests to cover the functionality of the `FooComponent` to make sure it renders the right thing.
 
-foo.component.spec.ts
+> foo.component.spec.ts
 ```typescript
 import { Shallow } from 'shallow-render';
 import { FooComponent } from './foo.component';
@@ -62,36 +62,36 @@ describe('FooComponent', () => {
 
 Let's break this down starting with the `shallow` variable:
 ```typescript
-  let shallow: Shallow<FooComponent>;
+let shallow: Shallow<FooComponent>;
 ```
 
 This creates a [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures) that allows all of our specs access the shallow renderer.
 
 Next, our `beforeEach` fires before each test and sets up a fresh shallow renderer for every test. This means every script gets a clean renderer with fresh mocks.
 ```typescript
-  beforeEach(() => {
-     shallow = new Shallow(FooComponent, FooModule);
-  });
+beforeEach(() => {
+ shallow = new Shallow(FooComponent, FooModule);
+});
 ```
 Notice, we pass two items into the `Shallow` constructor, first, the component we wish to test, in this case the `FooComponent`. Next, we pass in the module that our test component lives in (the `NgModule` we `declare` our component to be a part of). We pass in the module because our Angular module should provide all the dependencies our component needs to render itself including providers, pipes, directives and other components that our component may need. `Shallow` will mock any child providers and components so they stay out of our way while testing the `FooComponent`.
 
 Now let's look at one of the tests, take note of a few things:
 ```typescript
-  it('displays provided label', async () => {
-    const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+it('displays provided label', async () => {
+  const {find} = await shallow.render(`<foo label="My Label"></foo>`);
 
-    expect(find('h1').nativeElement.textContent).toBe('My Label');
-  });
+  expect(find('h1').nativeElement.textContent).toBe('My Label');
+});
 ```
 We use [`async`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function) functions.
 ```typescript
-  async () => {
+async () => {
 ````
 When we render with `Shallow`, part of the process involves compiling templates with `TestBed`. This is an asynchronous process, so we use the `async` keyword to allow us to use the easier-to-read syntax when dealing with promises.
 
 Then we render our component:
 ```typescript
-  const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+const {find} = await shallow.render(`<foo label="My Label"></foo>`);
 ```
 When we render with `Shallow`, we use the **exact same template HTML style** that we would use when we write Angular HTML. You can even [bind variables and events](https://github.com/getsaf/shallow-render/blob/master/lib/examples/component-with-bindings.spec.ts) if you want. Notice we're setting the `label` input to `My Label` in the test.
 
@@ -99,7 +99,7 @@ If the `const {find}` looks weird, it's another bit of ES6 syntactic sugar calle
 
 Once we're done rendering, we make our assertion:
 ```typescript
-  expect(find('h1').nativeElement.textContent).toBe('My Label');
+expect(find('h1').nativeElement.textContent).toBe('My Label');
 ```
 This is a pretty standard expectation, just make sure that our `FooComponent` accepted and rendered our label value properly.
 
@@ -113,12 +113,12 @@ You aren't *required* to use template HTML to render your components if you don'
 For example, the sample above:
 
 ```typescript
-    const {find} = await shallow.render(`<foo label="My Label"></foo>`);
+const {find} = await shallow.render(`<foo label="My Label"></foo>`);
 ```
 
 could be simplified as:
 ```typescript
-    const {find} = await shallow.render({bind: {label: 'My Label'}});
+const {find} = await shallow.render({bind: {label: 'My Label'}});
 ```
 
 In this case, `Shallow` will force the `bind` properties to match the names and types of the inputs for your component. If you want to use HTML templates, that's cool too. This is just a type-safe alternative.
