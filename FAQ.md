@@ -14,15 +14,6 @@ Shallow.alwaysReplaceModule(
 );
 ```
 
-## Hammer JS
-> See [this issue](https://github.com/getsaf/shallow-render/issues/86) for all the details.
-
-HammerJS requires a `HAMMER_GESTURE_CONFIG` to be supplied by the DI system. If your app makes use of HammerJS, you probably want to make sure that Shallow never mocks this by skipping the mock in your global test setup:
-
-```typescript
-Shallow.neverMock(HAMMER_GESTURE_CONFIG);
-```
-
 ## Entry Components
 
 When rendering "normal" components, Angular looks for "selectors" in the template and searches in the module-tree for a component that matches the selector. In testing, we have total control over the module so we can swap out dummy components to match up with selectors and our tests are happy.
