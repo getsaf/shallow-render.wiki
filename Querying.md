@@ -116,3 +116,7 @@ it('is large', async () => {
   expect(result.size).is('lg');
 })
 ```
+
+#### `findStructuralDirective`
+
+See [Structural Directives](Structural-Directives#querying)
