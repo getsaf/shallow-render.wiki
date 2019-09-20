@@ -6,6 +6,8 @@
 
 **[QueryMatch Class](QueryMatch-Class)**
 
+**[Structural Directives](Structural-Directives)**
+
 **[Configuration](Configuration)**
 
 **[Examples](Examples)**
