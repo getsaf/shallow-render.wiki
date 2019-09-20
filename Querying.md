@@ -117,6 +117,8 @@ it('is large', async () => {
 })
 ```
 
+-------------------------
+
 #### `findStructuralDirective`
 
 See [Structural Directives](Structural-Directives#querying)
