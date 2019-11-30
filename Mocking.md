@@ -70,7 +70,7 @@ it('can override previously defined mocks', async () => {
 });
 ```
 
-##### Mocking component instance properties
+### Mocking component instance properties
 
 When a component is written using the template-hash pattern, we sometimes need to mock methods on these components when we use them. For example:
 
@@ -91,7 +91,7 @@ find('list-item').triggerEventHandler('click', {});
 expect(findComponent(ListContainerComponent).collapse).toHaveBeenCalled();
 ```
 
-##### Skip mocking with `dontMock`
+### Skip mocking with `dontMock`
 Have a service/injection token/component/directive/pipe, etc. that you don't want to be mocked? Use `dontMock` to bypass automatic mocking.
 
 ```typescript
@@ -100,7 +100,7 @@ shallow.dontMock(FooService, FooComponent);
 
 Configures `Shallow` to use the *real* `FooService` and `FooComponent` in the spec.
 
-##### Skip mocking globally with `neverMock`
+### Skip mocking globally with `neverMock`
 Some components/directives/pipes you may want to always use the real thing. You may choose to "never mock" in the global test setup for all specs.
 
 *in the global test setup*
@@ -110,7 +110,24 @@ Shallow.neverMock(FooService, FooPipe);
 
 Configures `Shallow` to always use the *real* `FooService` and `FooPipe` in all specs.
 
-##### Global mocks with `alwaysMock`
+### Provide a mock with `provideMock`
+Sometimes, you may want to use a custom mock class or factory for your tests. This can be done in a few ways:
+
+#### With a combination of `provide` and `dontMock`
+This tells Shallow, to provide this mock service-class but don't run it though Shallow's auto-mocking.
+```typescript
+shallow.provide({provide: MyService, useClass: MyMockService})
+       .dontMock(MyService);
+```
+
+--OR--
+
+#### With a single-line `provideMock`
+```typescript
+shallow.provideMock({provide: MyService, useClass: MyMockService});
+```
+
+### Global mocks with `alwaysMock`
 Sometimes you will have things that you're constantly re-mocking for a spec. You can setup global mocks for these things by using `alwaysMock` in the global test setup and shallow will always provide the mock in modules that use the provider you specified. Note that doing `alwaysMock` is *NOT* a mock-once-for-all-specs solution. Use this feature sparingly, remember specs should generally be self-contained as far as mock data goes. Using `alwaysMock` is just as bad as using global variables. TL;DR; Use sparingly or not-at-all.
 
 *in global test setup*
@@ -121,7 +138,7 @@ Shallow.alwaysMock(FooService, {
 });
 ```
 
-##### Global providers with `alwaysProvide`
+### Global providers with `alwaysProvide`
 There are some use cases when an Angular app provides something (usually a configuration) at the top-level of the application. These instances should follow the [`forRoot`](https://angular.io/guide/singleton-services) pattern. For these cases, you may want specs to have a similar environment setup where the 'root' providers are globally provided to all specs. This can be accomplished by using `Shallow.alwaysProvide`.
 
 *in global test setup*
@@ -143,7 +160,7 @@ Shallow
 ```
 Now, all specs will receive a *MOCKED* `MyGlobalService` when requested for injection.
 
-#### Mocking Pipes with `mockPipe`
+### Mocking Pipes with `mockPipe`
 Angular pipes are a little special. They are used to transform data in your templates. By default, Shallow will mock all pipes to have no output. Your specs may want to provide mocks for these transforms to allow validation that a pipe received the correct input data.
 
 ```typescript
@@ -151,7 +168,7 @@ shallow.mockPipe(MyPipe, input => `MyPipe: ${input}`);
 ```
 Configures `Shallow` to have the `MyPipe` always perform the following action on input data. This lets you inspect your templates and controls for your Pipe's side-effects.
 
-#### Replace a module with a test module
+### Replace a module with a test module
 Angular has a pattern in which they provide full-module replacements specifically designed for testing (see: [HttpClientTestingModule](https://angular.io/api/common/http/testing/HttpClientTestingModule)). These testing modules can be used in `Shallow` tests by replacing the original module with the test module.
 
 ```typescript
