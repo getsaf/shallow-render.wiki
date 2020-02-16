@@ -20,5 +20,6 @@
 
 **[FAQ](FAQ)**
 
------
+---
+
 **[Releases](https://github.com/getsaf/shallow-render/releases)**

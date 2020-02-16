@@ -5,28 +5,31 @@ In a nutshell, I wanted to make component isolation easy for Angular component t
 I want a few things from my unit tests that fall into two categories:
 
 #### How trustworthy is the test
-* It should fail when:
-  * If a type changes and my component *directly* misuses that type, I want my tests to fail for that component.
-  * If my test uses a mock that does not match the contract of the service it is mocking.
-  * If I mistype a component tag.
-  * If I use a component that is not accessible from my module.
-  * If I mistype an input/output on a child-component.
+
+- It should fail when:
+  - If a type changes and my component _directly_ misuses that type, I want my tests to fail for that component.
+  - If my test uses a mock that does not match the contract of the service it is mocking.
+  - If I mistype a component tag.
+  - If I use a component that is not accessible from my module.
+  - If I mistype an input/output on a child-component.
 
 #### How brittle is the test
-* It should *not* fail when:
-  * A child component adds a private dependency but the public contract does not change.
-  * A child component's dependency changes but the public contract does not change.
-  * A service/injectable's dependency changes but the public contract does not change.
-  * A child component's internal DOM structure changes.
+
+- It should _not_ fail when:
+  - A child component adds a private dependency but the public contract does not change.
+  - A child component's dependency changes but the public contract does not change.
+  - A service/injectable's dependency changes but the public contract does not change.
+  - A child component's internal DOM structure changes.
 
 TestBed alone struggles with a lot of things on this list. I'll run through the standard options, all of which can be found in various places in the Angular docs.
 
 ## My Components
 
 Say you have a component you want to test:
+
 ```typescript
 @Component({
-  selector: 'dashboard',
+  selector: "dashboard",
   template: `
     <hello [person]="person"></hello>
     <person-details [person]="person"></person-details>
@@ -38,11 +41,12 @@ class DashboardComponent {
 ```
 
 And my child components look like this:
+
 ```typescript
 @Component({
-  selector: 'hello',
+  selector: "hello",
   template: `
-    <h1>Hello {{person.name}}</h1>
+    <h1>Hello {{ person.name }}</h1>
     <last-login [person]="person"></last-login>
   `
 })
@@ -52,11 +56,12 @@ class HelloComponent {
 ```
 
 The last-login child component which uses a service...
+
 ```typescript
 @Component({
-  selector: 'last-login',
+  selector: "last-login",
   template: `
-    <div *ngIf="loaded">Your last login was {{lastLogin | date}}</div>
+    <div *ngIf="loaded">Your last login was {{ lastLogin | date }}</div>
   `
 })
 class LastLoginComponent extends NgOnInit {
@@ -64,18 +69,23 @@ class LastLoginComponent extends NgOnInit {
   lastLogin: Date;
   constructor(private loginDetailsService: LoginDetailsService) {}
   async onInit() {
-    this.lastLogin = await this.loginDetailsService.getLastLoginFor(this.person);
+    this.lastLogin = await this.loginDetailsService.getLastLoginFor(
+      this.person
+    );
   }
 }
 ```
 
 The person-details component which also uses a service...
+
 ```typescript
 @Component({
-  selector: 'person-details',
+  selector: "person-details",
   template: `
     <ul *ngIf="details">
-      <li *ngFor="let detail of details">{{detail.name}}: {{detail.value}}</li>
+      <li *ngFor="let detail of details">
+        {{ detail.name }}: {{ detail.value }}
+      </li>
     </ul>
   `
 })
@@ -95,7 +105,7 @@ Ok, now we want to write a unit test for the `DashboardComponent`. With TestBed 
 ### Import the whole module
 
 ```typescript
-describe('DashboardComponent', () => {
+describe("DashboardComponent", () => {
   let fixture: ComponentFixture<DashboardComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -109,11 +119,12 @@ describe('DashboardComponent', () => {
 });
 ```
 
-The problem here is that we're only intending to render the `DashboardComponent` but since we pulled in the actual module, it rendered the *real* `HelloComponent` and the *real* `PersonDetailsComponent` which depend on external services. When those child components `onInit` methods fire, they'll blow up on the network calls. I don't want any actual network calls to go out in my `DashboardComponent` test because my `DashboardComponent` doesn't directly depend on those services, they're implementation details of the child components (which would be covered in the child component's specs).
+The problem here is that we're only intending to render the `DashboardComponent` but since we pulled in the actual module, it rendered the _real_ `HelloComponent` and the _real_ `PersonDetailsComponent` which depend on external services. When those child components `onInit` methods fire, they'll blow up on the network calls. I don't want any actual network calls to go out in my `DashboardComponent` test because my `DashboardComponent` doesn't directly depend on those services, they're implementation details of the child components (which would be covered in the child component's specs).
 
 ### Import the whole module and mock child/grandchild dependencies
 
-I *could* keep going with my TestBed setup here and mock those services out:
+I _could_ keep going with my TestBed setup here and mock those services out:
+
 ```typescript
 describe('DashboardComponent', () => {
   let fixture: ComponentFixture<DashboardComponent>;
@@ -145,24 +156,24 @@ You can combat the dependency-hell by manually breaking down your test module an
 Here's a small taste of that approach:
 
 ```typescript
-@Component({selector: 'hello', template: ''})
+@Component({ selector: "hello", template: "" })
 class MockHelloComponent {
   @Input() person: Person;
 }
 
-@Component({selector: 'person-details', template: 'person-details'})
+@Component({ selector: "person-details", template: "person-details" })
 class MockPersonDetailsComponent {
   @Input() person: Person;
 }
 
-describe('DashboardComponent', () => {
+describe("DashboardComponent", () => {
   let fixture: ComponentFixture<DashboardComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [
         DashboardComponent,
         MockHelloComponent,
-        MockPersonDetailsComponent,
+        MockPersonDetailsComponent
       ]
     }).compileComponents();
 
@@ -172,21 +183,20 @@ describe('DashboardComponent', () => {
   /* tests...*/
 });
 ```
+
 Not bad, but if you have hundreds of components, you have hundreds of mock components that you gotta keep in sync. The compiler won't help you much here either, you can very easily mess up a mock component and make a test pass when it shouldn't.
 
 ### What about `NO_ERRORS_SCHEMA` or `CUSTOM_ELEMENTS_SCHEMA`?
 
-See the [`NO_ERRORS_SCHEMA` docs](https://angular.io/api/core/NO_ERRORS_SCHEMA) or the [`CUSTOM_ELEMENTS_SCHEMA` docs](https://angular.io/api/core/CUSTOM_ELEMENTS_SCHEMA) and you'll see that adding these to your tests explicitly *allows errors*. I'm not sure why Angular created this hack. It'll definitely make your tests pass but they pass because errors are not reported, not cool.
+See the [`NO_ERRORS_SCHEMA` docs](https://angular.io/api/core/NO_ERRORS_SCHEMA) or the [`CUSTOM_ELEMENTS_SCHEMA` docs](https://angular.io/api/core/CUSTOM_ELEMENTS_SCHEMA) and you'll see that adding these to your tests explicitly _allows errors_. I'm not sure why Angular created this hack. It'll definitely make your tests pass but they pass because errors are not reported, not cool.
 
 ```typescript
-describe('DashboardComponent', () => {
+describe("DashboardComponent", () => {
   let fixture: ComponentFixture<DashboardComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        DashboardComponent,
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [DashboardComponent],
+      schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardComponent);
@@ -210,7 +220,7 @@ beforeEach(() => {
 /* tests... */
 ```
 
-All the child components/directives are automatically mocked with the appropriate in/outputs. Your `DashboardComponent` is completely isolated from the git-go. When you render, *ONLY* the `DashboardComponent` is rendered but your template is *still checked for errors* and any child components you use in your component are verified to exist in your module. This means if you forgot to import something in your component's module, your test fails so not only is your component tested, your module is verified!
+All the child components/directives are automatically mocked with the appropriate in/outputs. Your `DashboardComponent` is completely isolated from the git-go. When you render, _ONLY_ the `DashboardComponent` is rendered but your template is _still checked for errors_ and any child components you use in your component are verified to exist in your module. This means if you forgot to import something in your component's module, your test fails so not only is your component tested, your module is verified!
 
 ### Add in type-safe mocks
 
@@ -221,9 +231,11 @@ let shallow: Shallow<DashboardComponent>;
 beforeEach(() => {
   shallow = new Shallow(PersonDetailsComponent, DashboardModule)
     // the mock below is type-checked so the result of getDetailsFor must match the signature of the PersonDetailsService
-    .mock(PersonDetailsService, {getDetailsFor: () => Promise.resolve({address: '123 Foo St'})});
+    .mock(PersonDetailsService, {
+      getDetailsFor: () => Promise.resolve({ address: "123 Foo St" })
+    });
 });
 /* tests... */
 ```
 
-Your mock is *fully type-safe* so if you try to return a mismatching type, the compiler complains.
+Your mock is _fully type-safe_ so if you try to return a mismatching type, the compiler complains.
