@@ -1,3 +1,10 @@
+# Our Docs Are Moving!
+
+See: https://getsaf.github.io/shallow-render
+
+---
+
+
 ## Getting Started
 
 First, install `shallow-render`:
